@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Detalles del Libro</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+<div class="navbar">
+
+    <a href="/">Inicio</a>
+
+    <a href="/catalogo">Catálogo</a>
+
+    <a href="/buscar">Buscar</a>
+
+    <a href="/prestamos">Préstamos</a>
+
+    <a href="/devoluciones">Devoluciones</a>
+
+    {% if session.get('rol') == 'administrador' %}
+        <a href="/historial">Historial</a>
+        <a href="/baja">Baja</a>
+         <a href="/registro">registro</a>
+    {% endif %}
+
+</div>
+<div class="contenedor">
+
+    <h1>Detalles del Libro</h1>
+
+    <h2>{{ libro.titulo }}</h2>
+
+    <p><strong>Autor:</strong> {{ libro.autor }}</p>
+
+    <p><strong>Categoría:</strong> {{ libro.categoria }}</p>
+
+    <p><strong>ISBN:</strong> {{ libro.isbn }}</p>
+
+    <p><strong>Total:</strong> {{ libro.cantidad }}</p>
+
+    <p><strong>Disponibles:</strong> {{ libro.disponibles }}</p>
+
+    <p><strong>Descripción:</strong> {{ libro.descripcion }}</p>
+
+    <br>
+
+    <a href="/buscar">
+        ⬅ Volver a búsqueda
+    </a>
+
+</div>
+
+</body>
+</html>
